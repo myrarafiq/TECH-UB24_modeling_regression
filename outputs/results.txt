@@ -1,0 +1,40 @@
+PART 1  Split
+Sold cars: 240
+Training cars (fit the model): 168
+Test cars (score the model, not used in the fit): 72
+Split: 70/30, random_state=42
+Training average sale price (the baseline guess): $25,851
+
+PART 2  Fit
+Full model features: Mileage_K, Age_Years, Horsepower, Accident_Yes, Num_Owners
+Full model adjusted R²: 0.869
+Num_Owners coefficient: $63
+Num_Owners p-value: 0.865
+v1 drops Num_Owners. Mileage and age stay because each is still significant.
+v1 adjusted R² (training): 0.870
+v1 R² (training, not adjusted): 0.873
+v1 coefficients:
+  Starting point (not a real car: 0 miles, 0 years, 0 hp): $21,762 (p = 0.000)
+  Each extra 1,000 miles, other features held the same: -$78 (p = 0.000)
+  Each extra year of age, other features held the same: -$1,292 (p = 0.000)
+  Each extra horsepower, other features held the same: $75 (p = 0.000)
+  Accident on the history report, other features held the same: -$2,177 (p = 0.000)
+
+PART 3  Test cars the model never saw
+Baseline R²: -0.014
+Baseline typical error (RMSE): $6,494
+v1 R²: 0.823
+v1 typical error (RMSE): $2,716
+
+PART 4  Auction, 40 cars, $1,500 ready cost
+Profit on a buy = later sale price - auction price - 1,500. A pass makes 0.
+Baseline buys: 14
+Baseline money-losing buys: 10
+Baseline total profit: -$6,000
+v1 buys: 17
+v1 money-losing buys: 6
+v1 total profit: $15,800
+v1 minus baseline: $21,800
+
+Fit chart: test_predicted_vs_actual.png
+Auction chart: auction_comparison.png
